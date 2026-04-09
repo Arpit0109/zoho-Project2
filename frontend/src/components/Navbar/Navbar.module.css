@@ -1,0 +1,14 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.logo {
+  font-weight: bold;
+}
+
+.links span {
+  margin-left: 20px;
+  cursor: pointer;
+}

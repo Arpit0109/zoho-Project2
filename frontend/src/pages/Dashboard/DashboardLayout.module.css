@@ -1,0 +1,77 @@
+.page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 auto;
+  min-height: 100vh;
+  overflow: hidden;
+  background: transparent;
+}
+
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  height: 100vh;
+  background: linear-gradient(180deg,#0f172a 0%, #1e293b 100%);
+  color: #fff;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.title {
+  font-size: 20px;
+  margin: 0 0 8px 0;
+  letter-spacing: 0.2px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.navItem {
+  color: rgba(255,255,255,0.85);
+  padding: 10px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+.navItem:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.navActive {
+  background: #fff;
+  color: #0f172a;
+  padding: 10px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.content {
+  flex: 1 1 auto;
+  padding: 20px;
+  background: #f9fafb;
+  min-height: 100vh;
+  overflow: auto;
+  margin-left: 220px;
+}

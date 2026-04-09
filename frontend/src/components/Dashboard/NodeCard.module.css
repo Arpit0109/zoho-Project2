@@ -1,0 +1,66 @@
+.card {
+  background: #ffffff;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  min-height: 165px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 6px 12px rgba(2,6,23,0.05);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+.group {
+  font-size: 15px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.metrics {
+  font-size: 18px;
+  color: #20262e;
+}
+
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer {
+  margin-top: 8px;
+}
+
+/* STATUS */
+.online {
+  margin-top: 8px;
+  display: inline-block;
+  background: #dcfce7;
+  color: #166534;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.offline {
+  margin-top: 8px;
+  display: inline-block;
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 12px;
+}

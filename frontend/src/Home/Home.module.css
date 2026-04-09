@@ -1,0 +1,13 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #eef2ff, #f8fafc);
+  display: flex;
+  flex-direction: column;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 40px;
+}

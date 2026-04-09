@@ -1,0 +1,159 @@
+/* CONTAINER */
+.container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  gap: 12px;
+  
+}
+
+
+/* 🔥 COMMON STYLE FOR INPUT, SELECT, BUTTON */
+.commonControl {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* INPUT */
+.inputSearch {
+  border: 1px solid #d1d5db;
+  outline: none;
+  width: 220px;
+}
+
+/* INPUT FOCUS */
+.inputSearch:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.1);
+}
+
+/* SELECT */
+.controls select {
+  border: 1px solid #d1d5db;
+  background: white;
+  cursor: pointer;
+  height: 36px;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+/* BUTTON */
+.clearBtn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  min-width: 110px;
+  transition: 0.2s;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.clearBtn:hover {
+  background: #dc2626;
+}
+
+/* TABLE */
+.table {
+  width: 100%;
+}
+
+/* HEADER ROW */
+.rowHeader {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 1fr;
+  font-weight: 600;
+  background: #e5e7eb;
+  border: 1px solid #d1d5db;
+  border-radius: 6px 6px 0 0;
+  text-align: left;
+}
+
+.rowHeader span {
+  padding: 12px 10px;
+  border-right: 1px solid #d1d5db;
+}
+
+.rowHeader span:last-child {
+  border-right: none;
+  text-align: center;
+}
+
+/* ROW */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 1fr;
+  border: 1px solid #d1d5db;
+  border-top: none;
+  align-items: center;
+}
+
+.row span,
+.row div {
+  padding: 12px 10px;
+  border-right: 1px solid #d1d5db;
+}
+
+.row span:last-child,
+.row div:last-child {
+  border-right: none;
+}
+
+.row:last-child {
+  border-radius: 0 0 6px 6px;
+}
+
+.row:hover {
+  background: #f9fafb;
+}
+
+/* COMMAND */
+.command {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* STATUS WRAPPER */
+.statusWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+/* SUCCESS */
+.success {
+  background: #dcfce7;
+  color: #16a34a;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+/* FAILED */
+.failed {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+}
