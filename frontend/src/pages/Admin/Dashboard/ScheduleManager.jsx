@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import styles from "./ScheduleManager.module.css";
+import { LuCalendarClock } from "react-icons/lu";
 import CreateScheduleModal from "./CreateScheduleModal";
 import UpdateScheduleModal from "./UpdateScheduleModal";
 
@@ -11,6 +12,18 @@ function ScheduleManager() {
 
   const API = import.meta.env.VITE_API_URL;
   const token = localStorage.getItem("token");
+
+  const formatCron = (cron) => {
+    if (!cron) return "Custom Schedule";
+    if (cron === "* * * * *") return "Every Minute";
+    if (cron.startsWith("*/")) {
+      const mins = cron.split(" ")[0].replace("*/", "");
+      return `Every ${mins} min`;
+    }
+    if (cron === "0 * * * *") return "Every Hour";
+    if (cron === "0 0 * * *") return "Every Day";
+    return cron;
+  };
 
   const fetchSchedules = async () => {
     const res = await fetch(`${API}/api/schedule`, {
@@ -26,11 +39,18 @@ function ScheduleManager() {
     return () => clearInterval(interval);
   }, []);
 
-  const filtered = schedules.filter(s =>
-    s.command.toLowerCase().includes(search.toLowerCase())
-  );
+  const filtered = schedules.filter((s) => {
+    const nodeName = s.nodeId?.name || s.nodeName || "";
+    const nodeIp = s.nodeId?.ip || "";
+    const command = s.command || "";
+    const q = search.toLowerCase();
+    return (
+      nodeName.toLowerCase().includes(q) ||
+      nodeIp.toLowerCase().includes(q) ||
+      command.toLowerCase().includes(q)
+    );
+  });
 
-  // ▶ START
   const start = async (id) => {
     await fetch(`${API}/api/schedule/start/${id}`, {
       method: "POST",
@@ -39,7 +59,6 @@ function ScheduleManager() {
     fetchSchedules();
   };
 
-  // ⏹ STOP
   const stop = async (id) => {
     await fetch(`${API}/api/schedule/stop/${id}`, {
       method: "POST",
@@ -48,7 +67,6 @@ function ScheduleManager() {
     fetchSchedules();
   };
 
-  // ❌ DELETE
   const remove = async (id) => {
     if (!confirm("Delete schedule?")) return;
 
@@ -60,41 +78,32 @@ function ScheduleManager() {
     fetchSchedules();
   };
 
-  // ➕ CREATE
-const createSchedule = async (data) => {
-  try {
-    console.log("📤 Sending:", data);
+  const createSchedule = async (data) => {
+    try {
+      const res = await fetch(`${API}/api/schedule/create`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(data),
+      });
 
-    const res = await fetch(`${API}/api/schedule/create`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(data),
-    });
+      const result = await res.json();
 
-    const result = await res.json();
+      if (!res.ok) {
+        alert(result.error || "Failed ❌");
+        return;
+      }
 
-    console.log("📥 Response:", result);
-
-    if (!res.ok) {
-      alert(result.error || "Failed to create schedule ❌");
-      return;
+      alert("Created ✅");
+      setShowModal(false);
+      fetchSchedules();
+    } catch (err) {
+      alert("Server error ❌");
     }
+  };
 
-    alert("Schedule Created ✅");
-
-    setShowModal(false);
-    fetchSchedules();
-
-  } catch (err) {
-    console.log("❌ ERROR:", err);
-    alert("Server error ❌");
-  }
-};
-
-  // ✏ UPDATE
   const updateSchedule = async (data) => {
     await fetch(`${API}/api/schedule/${data._id}`, {
       method: "PUT",
@@ -114,68 +123,67 @@ const createSchedule = async (data) => {
 
   return (
     <div className={styles.container}>
-
-      {/* 🔥 TOP BAR */}
+      {/* 🔥 FIXED TOP BAR */}
       <div className={styles.topBar}>
-        <input
-          placeholder="Search command..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <div className={styles.title}>Automation Center</div>
+        <div className={styles.controls}>
+          <input
+            className={styles.searchInput}
+            placeholder="Search by name, IP, or command..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
 
-        <button onClick={() => setShowModal(true)}>
-          + Create Schedule
-        </button>
+          <button
+            className={styles.createBtn}
+            onClick={() => setShowModal(true)}
+          >
+            + Create Schedule
+          </button>
+        </div>
       </div>
 
-      {/* 🔥 GRID */}
-      <div className={styles.grid}>
-        {filtered.map((s) => (
-          <div key={s._id} className={styles.card}>
+      {/* 🔥 SCROLL AREA */}
+      <div className={styles.gridWrapper}>
+        <div className={styles.grid}>
+          {filtered.map((s) => (
+            <div key={s._id} className={styles.card}>
+              <div className={styles.top}>
+                <h3>{s.command}</h3>
+                <span
+                  className={
+                    s.status === "running" ? styles.running : styles.stopped
+                  }
+                >
+                  {s.status}
+                </span>
+              </div>
 
-            <div className={styles.top}>
-              <h3>{s.command}</h3>
-              <span className={
-                s.status === "running"
-                  ? styles.running
-                  : styles.stopped
-              }>
-                {s.status}
-              </span>
+              <p className={styles.cron}>
+                <LuCalendarClock className={styles.cronIcon} />
+                {formatCron(s.cronTime)}
+              </p>
+              <p className={styles.node}>
+                Node: {s.nodeId?.name || s.nodeName || ""} ({s.nodeId?.ip || ""}
+                )
+              </p>
+
+              <div className={styles.actions}>
+                {s.status === "running" ? (
+                  <button onClick={() => stop(s._id)}>⏸ Stop</button>
+                ) : (
+                  <button onClick={() => start(s._id)}>▶ Run</button>
+                )}
+
+                <button onClick={() => setEditData(s)}>✏ Update</button>
+                <button onClick={() => remove(s._id)}>🗑 Delete</button>
+              </div>
             </div>
-
-            <p className={styles.cron}>cron: {s.cronTime}</p>
-            <p className={styles.node}>Node IP: {s.nodeId.ip}</p>
-
-            {/* 🔥 ACTIONS */}
-            <div className={styles.actions}>
-
-              {/* 🔥 CONDITION BUTTON */}
-              {s.status === "running" ? (
-                <button onClick={() => stop(s._id)}>
-                  ⏸ Stop
-                </button>
-              ) : (
-                <button onClick={() => start(s._id)}>
-                  ▶ Run
-                </button>
-              )}
-
-              <button onClick={() => setEditData(s)}>
-                ✏ Update
-              </button>
-
-              <button onClick={() => remove(s._id)}>
-                🗑 Delete
-              </button>
-
-            </div>
-
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
-      {/* CREATE MODAL */}
+      {/* MODALS */}
       {showModal && (
         <CreateScheduleModal
           onClose={() => setShowModal(false)}
@@ -183,7 +191,6 @@ const createSchedule = async (data) => {
         />
       )}
 
-      {/* UPDATE MODAL */}
       {editData && (
         <UpdateScheduleModal
           data={editData}
@@ -191,7 +198,6 @@ const createSchedule = async (data) => {
           onUpdate={updateSchedule}
         />
       )}
-
     </div>
   );
 }

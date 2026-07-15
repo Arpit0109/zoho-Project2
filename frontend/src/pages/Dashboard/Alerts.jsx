@@ -23,11 +23,10 @@ function Alerts() {
       const normalized = Array.isArray(data)
         ? data
         : data?.message
-        ? [{ message: data.message, type: "info" }]
-        : [];
+          ? [{ message: data.message, type: "info" }]
+          : [];
 
       setAlerts(normalized);
-
     } catch (err) {
       console.log("Alert fetch error:", err);
       setAlerts([]);
@@ -52,11 +51,10 @@ function Alerts() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1>Alerts</h1>
+        <h2>Alerts</h2>
         <span className={styles.count}>{alerts.length}</span>
       </div>
 
-      {/* 🔄 LOADING */}
       {loading ? (
         <p className={styles.loading}>Loading alerts...</p>
       ) : alerts.length === 0 ? (
@@ -70,23 +68,29 @@ function Alerts() {
                 a.type === "offline"
                   ? styles.offline
                   : a.type === "cpu"
-                  ? styles.cpu
-                  : a.type === "ram"
-                  ? styles.ram
-                  : styles.default
+                    ? styles.cpu
+                    : a.type === "ram"
+                      ? styles.ram
+                      : styles.default
               }`}
             >
-              <span className={styles.icon}>
-                {a.type === "offline"
-                  ? "❌"
-                  : a.type === "cpu"
-                  ? "⚡"
-                  : a.type === "ram"
-                  ? "🧠"
-                  : "⚠️"}
-              </span>
+              <div className={styles.left}>
+                <span className={styles.icon}>
+                  {a.type === "offline"
+                    ? "❌"
+                    : a.type === "cpu"
+                      ? "⚡"
+                      : a.type === "ram"
+                        ? "🧠"
+                        : "⚠️"}
+                </span>
 
-              <span>{a.message || "Unknown alert"}</span>
+                <span className={styles.message}>
+                  {a.message || "Unknown alert"}
+                </span>
+              </div>
+
+              <span className={styles.time}>Now</span>
             </div>
           ))}
         </div>

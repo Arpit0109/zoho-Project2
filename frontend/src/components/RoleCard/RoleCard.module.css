@@ -7,17 +7,23 @@
   background: linear-gradient(145deg, #ffffff, #f3f4f6);
 
   /* better shadow */
-  box-shadow: 
+  box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
   text-align: center;
   transition: all 0.3s ease;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
 }
 
 /* remove ugly lift hover, replace with glow */
 .card:hover {
-  box-shadow: 
+  box-shadow:
     0 20px 40px rgba(79, 70, 229, 0.15),
     0 0 0 1px rgba(79, 70, 229, 0.1);
 }
@@ -50,6 +56,7 @@ button {
 .adminBtn {
   background: linear-gradient(135deg, #4f46e5, #6366f1);
   color: white;
+  texcet-align: center;
 
   box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3);
 }

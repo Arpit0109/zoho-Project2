@@ -32,8 +32,8 @@
 }
 
 .header button {
-  background: #6366f1;
-  color: white;
+  background: transparent;
+  color: #6366f1;
   border: none;
   border-radius: 8px;
   width: 32px;
@@ -121,6 +121,7 @@
     transform: scale(0.95);
     opacity: 0;
   }
+
   to {
     transform: scale(1);
     opacity: 1;

@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import styles from "./Schedule.module.css";
 
+import { LuCalendarClock } from "react-icons/lu";
+import { HiOutlineServer } from "react-icons/hi";
+import { GoDotFill } from "react-icons/go";
+
 function Schedule({ limit }) {
   const [schedules, setSchedules] = useState([]);
 
@@ -17,7 +21,6 @@ function Schedule({ limit }) {
 
       const data = await res.json();
       setSchedules(data);
-
     } catch (err) {
       console.log(err);
     }
@@ -29,26 +32,58 @@ function Schedule({ limit }) {
 
   const displayedSchedules = limit ? schedules.slice(0, limit) : schedules;
 
+  // 🔥 HUMAN READABLE CRON
+  const formatCron = (cron) => {
+    if (!cron) return "Custom Schedule";
+
+    if (cron === "* * * * *") return "Every Minute";
+
+    if (cron.startsWith("*/")) {
+      const mins = cron.split(" ")[0].replace("*/", "");
+      return `Every ${mins} Minutes`;
+    }
+
+    if (cron === "0 * * * *") return "Every Hour";
+
+    if (cron === "0 0 * * *") return "Every Day";
+
+    if (cron === "0 0 * * 0") return "Every Week";
+
+    return cron;
+  };
+
   return (
     <div className={styles.grid}>
       {displayedSchedules.map((s) => (
         <div key={s._id} className={styles.card}>
-
+          {/* 🔥 TOP */}
           <div className={styles.top}>
             <h3>{s.command}</h3>
 
-            <span className={
-              s.status === "running"
-                ? styles.running
-                : styles.stopped
-            }>
+            <span
+              className={
+                s.status === "running" ? styles.running : styles.stopped
+              }
+            >
+              <GoDotFill />
               {s.status}
             </span>
           </div>
 
-          <p className={styles.cron}>{s.cronTime}</p>
-          <p className={styles.node}>Node: {s.nodeId.ip}</p>
+          {/* 🔥 CRON */}
+          <p className={styles.cron}>
+            <LuCalendarClock />
+            {formatCron(s.cronTime)}
+          </p>
 
+          {/* 🔥 NODE */}
+          <div className={styles.node}>
+            <HiOutlineServer />
+
+            <span>{s.nodeId?.name || s.nodeName || ""}</span>
+
+            <small>({s.nodeId?.ip || ""})</small>
+          </div>
         </div>
       ))}
     </div>

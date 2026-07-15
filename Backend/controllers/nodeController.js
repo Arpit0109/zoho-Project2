@@ -6,10 +6,21 @@ const commandQueue = require("../queues/commandQueue");
 
 // ================= ADD NODE =================
 const addNode = async (req, res) => {
-  const { ip, username, password, group } = req.body;
+  const { name, ip, username, password, group } = req.body;
+
+  if (!name || !ip || !username || !password) {
+    return res.status(400).json({ error: "All fields required" });
+  }
 
   try {
+    // Check for unique name
+    const existing = await Node.findOne({ name });
+    if (existing) {
+      return res.status(400).json({ error: "Node name must be unique" });
+    }
+
     const newNode = await Node.create({
+      name,
       ip,
       username,
       password,
@@ -46,16 +57,12 @@ const getMetrics = async (req, res) => {
     const result = nodes.map((node) => {
       const instance = `${node.ip}:9100`;
 
-      const cpuNode = cpuData.find(
-        (item) => item.metric.instance === instance
-      );
+      const cpuNode = cpuData.find((item) => item.metric.instance === instance);
 
-      const ramNode = ramData.find(
-        (item) => item.metric.instance === instance
-      );
+      const ramNode = ramData.find((item) => item.metric.instance === instance);
 
       const statusNode = statusData.find(
-        (item) => item.metric.instance === instance
+        (item) => item.metric.instance === instance,
       );
 
       // ✅ STATUS (MAIN LOGIC)
@@ -68,6 +75,7 @@ const getMetrics = async (req, res) => {
       if (status === "offline") {
         return {
           _id: node._id,
+          name: node.name,
           ip: node.ip,
           group: node.group,
           status,
@@ -76,16 +84,13 @@ const getMetrics = async (req, res) => {
         };
       }
 
-      const cpu = cpuNode
-        ? parseFloat(cpuNode.value[1]).toFixed(2)
-        : "0";
+      const cpu = cpuNode ? parseFloat(cpuNode.value[1]).toFixed(2) : "0";
 
-      const ram = ramNode
-        ? parseFloat(ramNode.value[1]).toFixed(2)
-        : "0";
+      const ram = ramNode ? parseFloat(ramNode.value[1]).toFixed(2) : "0";
 
       return {
         _id: node._id,
+        name: node.name,
         ip: node.ip,
         group: node.group,
         status,
@@ -106,29 +111,36 @@ const runCommand = async (req, res) => {
   const { nodeId, command } = req.body;
 
   try {
+    console.log("[run-command] request received", { nodeId, command });
     const node = await Node.findById(nodeId);
 
     if (!node) {
+      console.log("[run-command] node not found", nodeId);
       return res.status(404).json({ error: "Node not found" });
     }
 
+    console.log("[run-command] queuing job", {
+      nodeId: node._id,
+      ip: node.ip,
+      command,
+    });
     const job = await commandQueue.add({
       node,
       command,
     });
 
+    console.log("[run-command] queued", { jobId: job.id });
     res.json({
       message: "Command queued 🚀",
       jobId: job.id,
     });
-
   } catch (error) {
+    console.error("[run-command] failed", error);
     res.status(500).json({ error: error.message });
   }
 };
 
 // ================= GROUP COMMAND =================
-
 
 const getNodesByGroup = async (req, res) => {
   try {
@@ -145,20 +157,13 @@ const getNodesByGroup = async (req, res) => {
     const result = nodes.map((node) => {
       const instance = `${node.ip}:9100`;
 
-      const cpuNode = cpuData.find(
-        (i) => i.metric.instance === instance
-      );
+      const cpuNode = cpuData.find((i) => i.metric.instance === instance);
 
-      const ramNode = ramData.find(
-        (i) => i.metric.instance === instance
-      );
+      const ramNode = ramData.find((i) => i.metric.instance === instance);
 
-      const statusNode = statusData.find(
-        (i) => i.metric.instance === instance
-      );
+      const statusNode = statusData.find((i) => i.metric.instance === instance);
 
-      const isOnline =
-        statusNode && statusNode.value?.[1] === "1";
+      const isOnline = statusNode && statusNode.value?.[1] === "1";
 
       if (!isOnline) {
         return {
@@ -171,13 +176,9 @@ const getNodesByGroup = async (req, res) => {
         };
       }
 
-      const cpu = cpuNode
-        ? parseFloat(cpuNode.value[1]).toFixed(2)
-        : "0";
+      const cpu = cpuNode ? parseFloat(cpuNode.value[1]).toFixed(2) : "0";
 
-      const ram = ramNode
-        ? parseFloat(ramNode.value[1]).toFixed(2)
-        : "0";
+      const ram = ramNode ? parseFloat(ramNode.value[1]).toFixed(2) : "0";
 
       return {
         _id: node._id,
@@ -190,7 +191,6 @@ const getNodesByGroup = async (req, res) => {
     });
 
     res.json(result);
-
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -214,21 +214,20 @@ const runCommandByGroup = async (req, res) => {
     }
 
     const jobs = await Promise.all(
-      nodes.map(node =>
+      nodes.map((node) =>
         commandQueue.add({
           node,
           command,
-        })
-      )
+        }),
+      ),
     );
 
     res.json({
       message: "Group command queued 🚀",
       group,
       total: nodes.length,
-      jobIds: jobs.map(j => j.id),
+      jobIds: jobs.map((j) => j.id),
     });
-
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -237,7 +236,9 @@ const runCommandByGroup = async (req, res) => {
 // ================= HISTORY =================
 const getCommandHistory = async (req, res) => {
   try {
-    const history = await Command.find().sort({ createdAt: -1 });
+    const history = await Command.find()
+      .populate("nodeId", "name ip")
+      .sort({ createdAt: -1 });
     res.json(history);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -281,7 +282,6 @@ const restartNode = async (req, res) => {
     });
 
     res.json({ message: "Restart queued 🔄", jobId: job.id });
-
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -296,8 +296,6 @@ const clearHistory = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
-
-
 
 module.exports = {
   addNode,

@@ -4,6 +4,11 @@ const mongoose = require("mongoose");
 
 const nodeSchema = new mongoose.Schema(
   {
+    name: {
+      type: String,
+      required: true,
+      unique: true,
+    },
     ip: {
       type: String,
       required: true,
@@ -16,7 +21,7 @@ const nodeSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-      group: {
+    group: {
       type: String,
       default: "default",
     },
@@ -28,7 +33,7 @@ const nodeSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 const Node = mongoose.model("Node", nodeSchema);

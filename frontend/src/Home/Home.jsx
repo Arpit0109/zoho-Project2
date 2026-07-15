@@ -12,42 +12,42 @@ function Home() {
   const [role, setRole] = useState("");
 
   return (
-    <div className={styles.container}>
+    <div className={styles.page}>
       <Navbar />
-      <Hero />
 
-      <div className={styles.cards}>
-        <RoleCard
-          title="Admin Access"
-          desc="Full control over nodes, commands, and schedules"
-          buttonText="Login as Admin"
-          type="admin"
-          onClick={() => {
-            setRole("admin");
-            setShowModal(true);
-          }}
-        />
+      {/* 🔥 CENTER AREA */}
+      <main className={styles.main}>
+        <Hero />
 
-        <RoleCard
-          title="User Access"
-          desc="View system status and command history"
-          buttonText="Login as User"
-          type="user"
-          onClick={() => {
-            setRole("user");
-            setShowModal(true);
-          }}
-        />
-      </div>
+        <div className={styles.cards}>
+          <RoleCard
+            title="Admin Access"
+            desc="Full control over nodes, commands, and schedules"
+            buttonText="Login as Admin"
+            type="admin"
+            onClick={() => {
+              setRole("admin");
+              setShowModal(true);
+            }}
+          />
+
+          <RoleCard
+            title="User Access"
+            desc="View system status and command history"
+            buttonText="Login as User"
+            type="user"
+            onClick={() => {
+              setRole("user");
+              setShowModal(true);
+            }}
+          />
+        </div>
+      </main>
 
       <Footer />
 
-      {/* ✅ Modal */}
       {showModal && (
-        <AuthModal
-          role={role}
-          onClose={() => setShowModal(false)}
-        />
+        <AuthModal role={role} onClose={() => setShowModal(false)} />
       )}
     </div>
   );

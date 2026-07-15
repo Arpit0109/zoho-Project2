@@ -28,7 +28,6 @@ function Users({ summaryOnly = false }) {
         admin: adminCount,
         user: userCount,
       });
-
     } catch (err) {
       console.log(err);
     }
@@ -40,55 +39,63 @@ function Users({ summaryOnly = false }) {
 
   return (
     <div className={styles.container}>
-      
       <div className={styles.header}>
-        <h2 className={styles.title}>Users</h2>
-        <div className={styles.total}>All Users: {totalUsers}</div>
+        {summaryOnly ? (
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ fontWeight: 700, fontSize: 17 }}>
+              All Users: {totalUsers}
+            </span>
+          </div>
+        ) : (
+          <div>
+            <h2 className={styles.title}>Users</h2>
+            <p className={styles.subtitle}>Manage system users</p>
+          </div>
+        )}
       </div>
 
       <div className={styles.roleRow}>
         <div className={styles.roleCard}>
-          <span className={styles.roleName}>Admin</span>
-          <span className={styles.roleCount}>{roleCounts.admin}</span>
+          <span>👑 Admin</span>
+          <strong>{roleCounts.admin}</strong>
         </div>
+
         <div className={styles.roleCard}>
-          <span className={styles.roleName}>User</span>
-          <span className={styles.roleCount}>{roleCounts.user}</span>
+          <span>👤 User</span>
+          <strong>{roleCounts.user}</strong>
         </div>
       </div>
 
       {!summaryOnly && (
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>Email</th>
-              <th>Role</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {users.map((u) => (
-              <tr key={u._id}>
-                <td>{u.email}</td>
-
-                <td>
-                  <span
-                    className={
-                      u.role === "admin"
-                        ? styles.admin
-                        : styles.user
-                    }
-                  >
-                    {u.role}
-                  </span>
-                </td>
-
+        <div className={styles.tableWrapper}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Role</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+            </thead>
 
+            <tbody>
+              {users.map((u) => (
+                <tr key={u._id}>
+                  <td className={styles.email}>{u.email}</td>
+
+                  <td>
+                    <span
+                      className={
+                        u.role === "admin" ? styles.admin : styles.user
+                      }
+                    >
+                      {u.role}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }

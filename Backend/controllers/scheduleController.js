@@ -6,17 +6,24 @@ const { startJob, stopJob } = require("../services/schedulerService");
 const { isValidCron } = require("cron-validator");
 
 const createSchedule = async (req, res) => {
-  const { ip, command, cronTime } = req.body;
+  const { name, ip, command, cronTime } = req.body;
 
-  if (!ip || !command || !cronTime) {
-    return res.status(400).json({ error: "All fields required" });
+  if ((!name && !ip) || !command || !cronTime) {
+    return res
+      .status(400)
+      .json({ error: "Node name or IP, command, and cronTime required" });
   }
 
   if (!isValidCron(cronTime)) {
     return res.status(400).json({ error: "Invalid cron format" });
   }
 
-  const node = await Node.findOne({ ip });
+  let node;
+  if (name) {
+    node = await Node.findOne({ name });
+  } else if (ip) {
+    node = await Node.findOne({ ip });
+  }
   if (!node) {
     return res.status(404).json({ error: "Node not found" });
   }
@@ -25,7 +32,7 @@ const createSchedule = async (req, res) => {
     nodeId: node._id,
     command,
     cronTime,
-    status: "running"
+    status: "running",
   });
 
   startJob(schedule);
@@ -34,8 +41,13 @@ const createSchedule = async (req, res) => {
 };
 // 📋 LIST
 const getSchedules = async (req, res) => {
-  const schedules = await Schedule.find().populate('nodeId');
-  res.json(schedules);
+  const schedules = await Schedule.find().populate("nodeId");
+  // Add node name to response for convenience
+  const result = schedules.map((s) => ({
+    ...s.toObject(),
+    nodeName: s.nodeId?.name || "",
+  }));
+  res.json(result);
 };
 
 // 🗑️ DELETE
@@ -69,7 +81,7 @@ const updateSchedule = async (req, res) => {
   const updated = await Schedule.findByIdAndUpdate(
     id,
     { cronTime, command },
-    { new: true }
+    { new: true },
   );
 
   stopJob(id);
@@ -77,7 +89,6 @@ const updateSchedule = async (req, res) => {
 
   res.json({ message: "Updated ✏️", updated });
 };
-
 
 // ▶️ START AGAIN
 const startSchedule = async (req, res) => {
@@ -104,5 +115,5 @@ module.exports = {
   deleteSchedule,
   stopSchedule,
   updateSchedule,
-    startSchedule,
+  startSchedule,
 };

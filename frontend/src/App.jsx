@@ -9,6 +9,7 @@ import Nodes from "./pages/Dashboard/Nodes";
 import History from "./pages/Dashboard/History";
 import Schedule from "./pages/Dashboard/Schedule";
 import Alerts from "./pages/Dashboard/Alerts";
+import CPUChart from "./components/CPUChart";
 
 /* 🔥 ADMIN */
 import AdminLayout from "./pages/Admin/AdminLayout";
@@ -17,14 +18,12 @@ import Users from "./pages/Admin/Dashboard/Users";
 import NodesManagement from "./pages/Admin/Dashboard/NodesManagement"; // 🔥 NEW
 import AdminRoute from "../routes/AdminRoute";
 import ScheduleManager from "./pages/Admin/Dashboard/ScheduleManager";
-import CPUChart from "./components/CPUChart";
 import AllUser from "./pages/Admin/Dashboard/AllUser";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* HOME */}
         <Route path="/" element={<Home />} />
 
@@ -35,6 +34,7 @@ function App() {
           <Route path="history" element={<History />} />
           <Route path="schedule" element={<Schedule />} />
           <Route path="alerts" element={<Alerts />} />
+          <Route path="CPUChart" element={<CPUChart />} />
         </Route>
 
         {/* ================= ADMIN ================= */}
@@ -47,18 +47,14 @@ function App() {
           }
         >
           <Route path="dashboard" element={<AdminDashboard />} />
-
           {/* 🔥 NEW MAIN FEATURE */}
           <Route path="nodes" element={<NodesManagement />} />
           <Route path="schedule" element={<ScheduleManager />} />
           <Route path="history" element={<History />} />
           <Route path="alerts" element={<Alerts />} />
-
-
           <Route path="users" element={<AllUser />} />
           <Route path="CPUChart" element={<CPUChart />} /> {/* 🔥 NEW */}
         </Route>
-
       </Routes>
     </BrowserRouter>
   );

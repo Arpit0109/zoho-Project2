@@ -18,9 +18,10 @@ function HistoryList({ history = [] }) {
     <div className={styles.list}>
       {history.map((item) => (
         <div key={item._id} className={styles.item}>
-
           <div className={styles.left}>
-            <div className={styles.ip}>{item.ip}</div>
+            <div className={styles.ip}>
+              Node: {item.nodeId?.name || "Unknown"}
+            </div>
 
             <span className={styles.sep} />
 
@@ -29,23 +30,16 @@ function HistoryList({ history = [] }) {
 
           {/* RIGHT SIDE */}
           <div className={styles.right}>
-
-            <div className={styles.time}>
-              {formatTime(item.createdAt)}
-            </div>
+            <div className={styles.time}>{formatTime(item.createdAt)}</div>
 
             <span
               className={
-                item.status === "success"
-                  ? styles.success
-                  : styles.failed
+                item.status === "success" ? styles.success : styles.failed
               }
             >
               {item.status === "success" ? "Success" : "Failed"}
             </span>
-
           </div>
-
         </div>
       ))}
     </div>

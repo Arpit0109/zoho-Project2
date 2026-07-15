@@ -1,6 +1,4 @@
-// server.js
-
-require('dotenv').config();
+require("dotenv").config();
 
 const app = require("./app");
 const connectDB = require("./config/db");
@@ -9,12 +7,18 @@ const { startAllSchedules } = require("./services/schedulerService");
 
 const PORT = process.env.PORT || 5000;
 
-// connect database
-connectDB();
-// start cron job
-startCronJob();
-startAllSchedules();
+(async () => {
+  try {
+    await connectDB();
 
-app.listen(PORT, () => {
-	console.log(`🚀 Server running at http://localhost:${PORT}`);
-});
+    startCronJob();
+    startAllSchedules();
+
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running at http://localhost:${PORT}`);
+    });
+  } catch (err) {
+    console.error(err);
+    process.exit(1);
+  }
+})();

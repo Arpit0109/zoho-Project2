@@ -12,8 +12,6 @@ const userRoutes = require("./routes/userRoutes");
 
 const grafanaRoutes = require("./routes/grafanaRoutes");
 
-
-
 const app = express();
 
 // Middleware
@@ -31,8 +29,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/schedule", scheduleRoutes);
 app.use("/api/users", userRoutes);
 
-app.use("/api", require("./routes/nodeRoutes"));
-
+// app.use("/api", require("./routes/nodeRoutes"));
 
 app.use("/api/grafana", grafanaRoutes);
 

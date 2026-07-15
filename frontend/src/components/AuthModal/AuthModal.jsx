@@ -14,9 +14,9 @@ function AuthModal({ role, onClose }) {
     e.preventDefault();
 
     try {
-     const url = isLogin
-              ? `${import.meta.env.VITE_API_URL}/api/auth/login`
-              : `${import.meta.env.VITE_API_URL}/api/auth/register`;
+      const url = isLogin
+        ? `${import.meta.env.VITE_API_URL}/api/auth/login`
+        : `${import.meta.env.VITE_API_URL}/api/auth/register`;
 
       const res = await fetch(url, {
         method: "POST",
@@ -40,23 +40,22 @@ function AuthModal({ role, onClose }) {
 
       // ✅ LOGIN SUCCESS
       // ✅ LOGIN SUCCESS
-        if (isLogin) {
-          localStorage.setItem("token", data.token);
-          localStorage.setItem("user", JSON.stringify(data.user));
+      if (isLogin) {
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
 
-          alert("Login successful ✅");
+        alert("Login successful ✅");
 
-          // 🔥 ROLE BASED REDIRECT
-          if (data.user.role === "admin") {
-            navigate("/admin/dashboard");
-          } else {
-            navigate("/dashboard");
-          }
+        // 🔥 ROLE BASED REDIRECT
+        if (data.user.role === "admin") {
+          navigate("/admin/dashboard");
         } else {
+          navigate("/dashboard");
+        }
+      } else {
         alert("Account created ✅, now login");
         setIsLogin(true);
       }
-
     } catch (error) {
       console.log(error);
       alert("Something went wrong");
@@ -65,10 +64,7 @@ function AuthModal({ role, onClose }) {
 
   return (
     <div className={styles.overlay} onClick={onClose}>
-      <div
-        className={styles.modal}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <button className={styles.close} onClick={onClose}>
           ✕
         </button>
@@ -93,15 +89,15 @@ function AuthModal({ role, onClose }) {
             required
           />
 
-          <button type="submit">
-            {isLogin ? "Login" : "Create Account"}
-          </button>
+          <div className={styles.submitDiv}>
+            <button type="submit">
+              {isLogin ? "Login" : "Create Account"}
+            </button>
+          </div>
         </form>
 
         <p className={styles.switch}>
-          {isLogin
-            ? "Don't have an account?"
-            : "Already have an account?"}
+          {isLogin ? "Don't have an account?" : "Already have an account?"}
 
           <span onClick={() => setIsLogin(!isLogin)}>
             {isLogin ? " Create" : " Login"}

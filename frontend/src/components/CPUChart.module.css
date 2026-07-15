@@ -1,131 +1,308 @@
+/* 🔥 RESET */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
+}
+
+/* 🔥 MAIN */
 .dashboard {
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
+
+  overflow: hidden;
+
+  padding: 10px 14px;
+
   background: #f8fafc;
-  color: #0f172a;
-  padding: 20px;
+
+  box-sizing: border-box;
 }
 
+/* 🔥 TITLE */
 .title {
-  margin-bottom: 20px;
+  margin: 0 0 10px;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  color: #0f172a;
 }
 
+/* 🔥 GRID */
 .grid {
   display: grid;
-  grid-template-columns: 4fr 1.2fr;
-  gap: 16px;
+
+  grid-template-columns: 3fr 1fr;
+
+  gap: 10px;
+
+  align-items: start;
 }
 
-/* CHART */
-.chartCard {
-  background: #ffffff;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  position: relative;
+/* 🔥 COMMON CARD */
+.chartCard,
+.alertCard,
+.heatmap,
+.tableCard {
+  background: rgba(255, 255, 255, 0.95);
+
+  border-radius: 18px;
+
+  padding: 12px;
+
+  border: 1px solid rgba(226, 232, 240, 0.7);
+
+  box-shadow:
+    0 2px 10px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  overflow: hidden;
+
+  transition: 0.2s ease;
 }
 
-.chartHeader {
+/* 🔥 HEADER */
+.cardHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  gap: 10px;
+
   margin-bottom: 10px;
+
+  position: relative;
 }
 
-.filterBtn {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
+/* 🔥 LEFT */
+.headerLeft {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+/* 🔥 ICONS */
+.iconBlue,
+.iconOrange,
+.iconPurple,
+.iconGreen {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 20px;
+
+  flex-shrink: 0;
+}
+
+.iconBlue {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  color: #2563eb;
+}
+
+.iconOrange {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #f59e0b;
+}
+
+.iconPurple {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  color: #7c3aed;
+}
+
+.iconGreen {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #16a34a;
+}
+
+/* 🔥 TEXT */
+.headerLeft h3 {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 800;
+
   color: #0f172a;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
 }
 
+.headerLeft p {
+  margin-top: 2px;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  color: #64748b;
+}
+
+/* 🔥 BUTTON */
+.filterBtn {
+  border: none;
+
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+
+  color: white;
+
+  padding: 8px 12px;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  cursor: pointer;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 🔥 DROPDOWN */
 .dropdown {
   position: absolute;
-  top: 50px;
-  right: 20px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 10px;
-  width: 200px;
-  z-index: 10;
+
+  top: 52px;
+  right: 0;
+
+  width: 170px;
+
+  background: white;
+
+  border-radius: 14px;
+
+  padding: 12px;
+
+  border: 1px solid #e2e8f0;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+
+  z-index: 50;
 }
 
 .dropdownItem {
   display: flex;
+  align-items: center;
+
   gap: 8px;
-  font-size: 13px;
-  margin-bottom: 6px;
-  color: #0f172a;
+
+  margin-bottom: 8px;
+
+  font-size: 12px;
+
+  color: #334155;
 }
 
+/* 🔥 CHART */
 .chartWrapper {
-  height: 300px;
+  width: 100%;
+  height: 250px;
 }
 
-/* ALERT */
+/* 🔥 ALERT */
 .alertCard {
-  background: #ffffff;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  text-align: center;
+  min-height: 330px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
+/* 🔥 ALERT TOP */
+.alertTop {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.alertTop h3 {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.alertTop p {
+  margin-top: 2px;
+
+  font-size: 11px;
+
+  color: #64748b;
+}
+
+/* 🔥 GAUGE */
 .gauge {
-  width: 140px;
-  height: 140px;
+  width: 120px;
+  height: 120px;
+
   margin: auto;
 }
 
-/* HEATMAP */
+/* 🔥 HEATMAP */
 .heatmap {
   grid-column: 1 / span 2;
-  background: #ffffff;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
+
+  padding: 10px 14px;
 }
 
+/* 🔥 WRAPPER */
 .heatWrapper {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+
+  gap: 6px;
 }
 
+/* 🔥 ROW */
 .heatRow {
   display: flex;
   align-items: center;
-  gap: 10px;
+
+  gap: 8px;
 }
 
+/* 🔥 LABEL */
 .ipLabel {
-  width: 150px;
-  font-size: 12px;
+  width: 115px;
+
+  font-size: 11px;
+  font-weight: 600;
+
   color: #475569;
+
+  flex-shrink: 0;
 }
 
+/* 🔥 GRID */
 .heatGrid {
   display: grid;
+
   grid-template-columns: repeat(20, 1fr);
+
   gap: 3px;
+
   flex: 1;
 }
 
+/* 🔥 CELL */
 .cell {
-  height: 18px;
+  height: 12px;
+
   border-radius: 3px;
 }
 
-/* TABLE */
+/* 🔥 TABLE */
 .tableCard {
   grid-column: 1 / span 2;
-  background: #ffffff;
-  padding: 16px;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
+
+  padding: 10px 14px;
 }
 
 table {
@@ -135,19 +312,70 @@ table {
 
 th {
   background: #f8fafc;
-  padding: 10px;
-  color: #0f172a;
+
+  padding: 8px;
+
+  text-align: left;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  color: #64748b;
+
   border-bottom: 1px solid #e2e8f0;
 }
 
 td {
-  padding: 10px;
-  border-bottom: 1px solid #e2e8f0;
-  text-align: center;
+  padding: 8px;
+
+  font-size: 12px;
+
   color: #0f172a;
+
+  border-bottom: 1px solid #f1f5f9;
 }
 
-.loading {
-  color: white;
-  text-align: center;
+/* 🔥 HOVER */
+tr:hover {
+  background: #f8fafc;
+}
+
+/* 🔥 RESPONSIVE */
+@media (max-width: 1400px) {
+  .chartWrapper {
+    height: 220px;
+  }
+
+  .alertCard {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .dashboard {
+    overflow-y: auto;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .heatmap,
+  .tableCard {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard {
+    overflow-y: auto;
+  }
+
+  .chartWrapper {
+    height: 200px;
+  }
+
+  .heatGrid {
+    grid-template-columns: repeat(10, 1fr);
+  }
 }

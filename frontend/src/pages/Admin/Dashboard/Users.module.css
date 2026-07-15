@@ -1,8 +1,12 @@
+/* 🔥 CONTAINER */
 .container {
+  display: flex;
+  flex-direction: column;
   background: #ffffff;
-  padding: 16px;
+  padding: 12px;
   border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
 }
 
 /* HEADER */
@@ -10,48 +14,49 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .title {
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 600;
-  color: #111827;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: #6b7280;
 }
 
 .total {
-  font-size: 14px;
-  font-weight: 600;
-  color: #1f2937;
+  background: #111827;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
 }
 
+/* ROLE */
 .roleRow {
   display: flex;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .roleCard {
   flex: 1;
-  border: 1px solid #e5e7eb;
-  padding: 8px 10px;
-  border-radius: 8px;
   background: #f9fafb;
+  padding: 6px 8px;
+  border-radius: 8px;
+
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  font-size: 12px;
 }
 
-.roleName {
-  font-size: 13px;
-  color: #6b7280;
-  font-weight: 600;
-}
-
-.roleCount {
-  font-size: 16px;
-  font-weight: 700;
-  color: #111827;
+/* 🔥 TABLE WRAPPER */
+.tableWrapper {
+  flex: 1;
+  overflow: hidden;
 }
 
 /* TABLE */
@@ -60,46 +65,31 @@
   border-collapse: collapse;
 }
 
-/* HEAD */
-.table thead {
-  background: #f9fafb;
-}
-
 .table th {
-  text-align: left;
-  padding: 10px;
-  font-size: 13px;
+  font-size: 11px;
   color: #6b7280;
+  padding: 6px;
 }
 
-/* BODY */
 .table td {
-  padding: 12px 10px;
-  font-size: 14px;
-  color: #111827;
+  font-size: 12px;
+  padding: 6px;
   border-top: 1px solid #f3f4f6;
 }
 
-/* ROW HOVER */
-.table tbody tr:hover {
-  background: #f9fafb;
-}
-
-/* ROLE BADGES */
+/* BADGES */
 .admin {
   background: #e0f2fe;
   color: #0369a1;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 10px;
 }
 
 .user {
   background: #f3f4f6;
   color: #374151;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 10px;
 }

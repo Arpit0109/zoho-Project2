@@ -1,66 +1,222 @@
+/* 🔥 CARD */
 .card {
-  background: #ffffff;
-  padding: 10px;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  min-height: 165px;
-  height: 100%;
+  background: rgba(255, 255, 255, 0.92);
+
+  padding: 18px;
+
+  border-radius: 22px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  transition: all 0.25s ease;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 6px 12px rgba(2,6,23,0.05);
-  box-sizing: border-box;
-  width: 100%;
+
+  height: 100%;
+
+  position: relative;
+
+  overflow: hidden;
 }
 
-h3 {
-  font-size: 24px;
+/* 🔥 HOVER */
+.card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 18px 35px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* 🔥 ONLINE CARD */
+.onlineCard {
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+/* 🔥 OFFLINE CARD */
+.offlineCard {
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* 🔥 HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 10px;
+}
+
+/* 🔥 TITLE */
+.title {
+  font-size: 16px;
   font-weight: 700;
-  margin: 0 0 4px 0;
-}
 
-.group {
-  font-size: 15px;
-  color: #6b7280;
+  color: #0f172a;
+
   margin: 0;
 }
 
-.metrics {
-  font-size: 18px;
-  color: #20262e;
+.ip {
+  margin-left: 6px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  color: #64748b;
 }
 
+/* 🔥 GROUP */
+.group {
+  font-size: 12px;
 
-.header {
+  color: #94a3b8;
+
+  margin-top: 6px;
+}
+
+/* 🔥 FOOTER */
+.footer {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+  margin-top: 18px;
+
+  width: 100%;
+}
+
+/* 🔥 METRIC BOX */
+.metricBox {
+  flex: 1;
+
+  background: linear-gradient(180deg,
+      #f8fafc,
+      #f1f5f9);
+
+  padding: 12px;
+
+  border-radius: 16px;
+  width: 100%;
+
+  min-width: 0;
+
+  border: 1px solid rgba(226, 232, 240, 0.8);
+
+}
+
+/* 🔥 METRIC TOP */
+.metricTop {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 6px;
+
+  margin-bottom: 8px;
 }
 
-.footer {
-  margin-top: 8px;
+/* 🔥 ICON */
+.metricIcon {
+  font-size: 16px;
+
+  color: #6366f1;
 }
 
-/* STATUS */
-.online {
-  margin-top: 8px;
-  display: inline-block;
-  background: #dcfce7;
-  color: #166534;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-weight: 600;
+/* 🔥 LABEL */
+.metricBox span {
   font-size: 12px;
+  font-weight: 500;
+
+  color: #64748b;
 }
 
+/* 🔥 VALUE */
+.metricBox strong {
+  display: block;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #0f172a;
+
+  margin-bottom: 10px;
+}
+
+/* 🔥 PROGRESS */
+.progress {
+  width: 100%;
+  height: 7px;
+
+  background: #e2e8f0;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+/* 🔥 CPU BAR */
+.cpuBar {
+  height: 100%;
+
+  border-radius: 20px;
+
+  background: linear-gradient(90deg,
+      #3b82f6,
+      #6366f1);
+}
+
+/* 🔥 RAM BAR */
+.ramBar {
+  height: 100%;
+
+  border-radius: 20px;
+
+  background: linear-gradient(90deg,
+      #22c55e,
+      #10b981);
+}
+
+/* 🔥 STATUS */
+.online,
 .offline {
-  margin-top: 8px;
-  display: inline-block;
-  background: #fee2e2;
-  color: #991b1b;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
   padding: 6px 12px;
-  border-radius: 20px;
-  font-weight: 600;
-  font-size: 12px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+}
+
+/* 🔥 ONLINE */
+.online {
+  background: rgba(34, 197, 94, 0.12);
+
+  color: #16a34a;
+}
+
+/* 🔥 OFFLINE */
+.offline {
+  background: rgba(239, 68, 68, 0.12);
+
+  color: #dc2626;
+}
+
+/* 🔥 MOBILE */
+@media (max-width: 600px) {
+  .footer {
+    flex-direction: column;
+  }
 }

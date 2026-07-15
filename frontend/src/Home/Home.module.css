@@ -1,13 +1,63 @@
-.container {
-  min-height: 100vh;
-  background: linear-gradient(to bottom, #eef2ff, #f8fafc);
-  display: flex;
-  flex-direction: column;
+/* 🔥 RESET */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
 }
 
+/* 🔥 PAGE WRAPPER */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to bottom, #eef2ff, #f8fafc);
+}
+
+/* 🔥 MAIN CENTER AREA */
+.main {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* 🔥 TRUE CENTER */
+  align-items: center;
+
+  text-align: center;
+  padding: 20px;
+}
+
+/* 🔥 HERO FIX */
+.main h1 {
+  margin: 0;
+}
+
+/* 🔥 CARDS */
 .cards {
   display: flex;
   justify-content: center;
-  gap: 40px;
-  margin-top: 40px;
+  align-items: stretch;
+
+  gap: 32px;
+  margin-top: 24px;
+
+  flex-wrap: wrap;
+}
+
+/* 🔥 HOVER EFFECT */
+.cards>* {
+  transition: 0.25s ease;
+}
+
+.cards>*:hover {
+  transform: translateY(-6px);
+}
+
+/* 🔥 RESPONSIVE */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
 }

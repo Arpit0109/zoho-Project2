@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 import styles from "./Dashboard.module.css";
 
+import { TbCpu, TbDeviceDesktopAnalytics } from "react-icons/tb";
+
+import { LuMemoryStick } from "react-icons/lu";
+
 import NodeCard from "../../components/Dashboard/NodeCard";
 import HistoryList from "../../components/Dashboard/HistoryList";
-import Schedule from "../Admin/Dashboard/Schedule";
+import ScheduleManager from "./Schedule";
 
 function Dashboard() {
   const [nodes, setNodes] = useState([]);
@@ -12,17 +16,15 @@ function Dashboard() {
   const API = import.meta.env.VITE_API_URL;
   const token = localStorage.getItem("token");
 
-  // ✅ USE METRICS API ONLY
   const fetchNodes = async () => {
     const res = await fetch(`${API}/api/nodes/metrics`, {
       headers: { Authorization: `Bearer ${token}` },
     });
 
     const data = await res.json();
-    setNodes(data.slice(0, 4)); // latest 4
+    setNodes(data);
   };
 
-  // HISTORY
   const fetchHistory = async () => {
     const res = await fetch(`${API}/api/nodes/history`, {
       headers: { Authorization: `Bearer ${token}` },
@@ -37,11 +39,11 @@ function Dashboard() {
     fetchHistory();
 
     const interval = setInterval(fetchNodes, 5000);
+
     return () => clearInterval(interval);
   }, []);
 
-  // 🔥 CALCULATED METRICS
-  const onlineNodes = nodes.filter(n => n.status === "online");
+  const onlineNodes = nodes.filter((n) => n.status === "online");
 
   const avgCPU =
     onlineNodes.length > 0
@@ -61,54 +63,77 @@ function Dashboard() {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>Dashboard</h1>
+      {/* 🔥 HEADER */}
+      <div className={styles.header}>
+        <div>
+          <h1 className={styles.title}>Dashboard</h1>
 
-      {/* ✅ METRICS */}
-      <div className={styles.metrics}>
-        <div className={styles.metricCard}>
-          <p>Avg CPU Usage</p>
-          <h2>{avgCPU}</h2>
-        </div>
-
-        <div className={styles.metricCard}>
-          <p>Avg RAM Usage</p>
-          <h2>{avgRAM}</h2>
+          <p className={styles.subtitle}>
+            Monitor your infrastructure and system health
+          </p>
         </div>
       </div>
 
-      {/* ROW */}
-      <div className={styles.row}>
-
-        {/* NODES */}
-        <div className={styles.col}>
-          <div className={styles.cardBox}>
-            <h2>Nodes</h2>
-
-            <div className={styles.nodeGrid}>
-              {nodes.slice(0, 4).map((node) => (
-                <NodeCard key={node.ip} node={node} />
-              ))}
+      {/* 🔥 METRICS */}
+      <div className={styles.metrics}>
+        <div className={`${styles.metricCard} ${styles.blueCard}`}>
+          <div className={styles.metricTop}>
+            <div>
+              <p>Average CPU Usage</p>
+              <h2>{avgCPU}</h2>
             </div>
 
+            <div className={styles.metricIconBlue}>
+              <TbCpu />
+            </div>
           </div>
         </div>
 
-        {/* SCHEDULE */}
-        <div className={styles.col}>
-          <div className={styles.cardBox}>
-            <h2>Schedules</h2>
-            <Schedule limit={4} viewAllLink="/dashboard/schedule" />
+        <div className={`${styles.metricCard} ${styles.purpleCard}`}>
+          <div className={styles.metricTop}>
+            <div>
+              <p>Average RAM Usage</p>
+              <h2>{avgRAM}</h2>
+            </div>
+
+            <div className={styles.metricIconPurple}>
+              <LuMemoryStick />
+            </div>
           </div>
         </div>
-
       </div>
 
-      {/* HISTORY */}
+      {/* 🔥 MAIN GRID */}
+      <div className={styles.mainGrid}>
+        {/* 🔥 NODES */}
+        <div className={styles.cardBox}>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionLeft}>
+              <TbDeviceDesktopAnalytics className={styles.sectionIcon} />
+
+              <h2 className={styles.sectionTitle}>Nodes</h2>
+            </div>
+          </div>
+
+          <div className={styles.nodeGrid}>
+            {nodes.slice(0, 2).map((node) => (
+              <NodeCard key={node.ip} node={node} />
+            ))}
+          </div>
+        </div>
+
+        {/* 🔥 SCHEDULE */}
+        <div className={styles.cardBox}>
+          <ScheduleManager limit={2} />
+        </div>
+      </div>
+
+      {/* 🔥 HISTORY */}
       <div className={styles.cardBox}>
-        <h2>Recent Activity</h2>
+        <h2 className={styles.sectionTitle}>Recent Activity</h2>
+
         <HistoryList history={history} />
       </div>
-
     </div>
   );
 }
